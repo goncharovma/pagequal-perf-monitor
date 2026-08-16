@@ -1,0 +1,836 @@
+# Copyright (C) 2026 PageQual
+# This file is distributed under the same license as the PageQual Performance Monitor plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: PageQual Performance Monitor 1.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pagequal-perf-monitor\n"
+"Last-Translator: \n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-16 11:50+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Domain: pagequal-perf-monitor\n"
+
+msgid "%s days"
+msgstr ""
+
+msgid "0 — no limit"
+msgstr ""
+
+msgid "0 — off; capture caller stacks for the N heaviest by exclusive ms"
+msgstr ""
+
+msgid "1 hour"
+msgstr ""
+
+msgid "24 hours"
+msgstr ""
+
+msgid "24 hours vs previous 24"
+msgstr ""
+
+msgid "3 days"
+msgstr ""
+
+msgid "3 days vs previous 3"
+msgstr ""
+
+msgid "404"
+msgstr ""
+
+msgid "6 hours"
+msgstr ""
+
+msgid "7 days"
+msgstr ""
+
+msgid "7 days vs previous 7"
+msgstr ""
+
+msgid "95th percentile"
+msgstr ""
+
+msgid "AJAX"
+msgstr ""
+
+msgid "Admin"
+msgstr ""
+
+msgid "Alert audience"
+msgstr ""
+
+msgid "Alert email(s)"
+msgstr ""
+
+msgid "Alert if p95 ≥, ms"
+msgstr ""
+
+msgid "Alert if worst URL ≥, ms"
+msgstr ""
+
+msgid "Alert test finished."
+msgstr ""
+
+msgid "Alert test: notification sent."
+msgstr ""
+
+msgid "Alert test: thresholds not exceeded in the window."
+msgstr ""
+
+msgid "Alert test: triggered, but no delivery channel is configured."
+msgstr ""
+
+msgid "Alert window, hours"
+msgstr ""
+
+msgid "Alerts"
+msgstr ""
+
+msgid "Alerts enabled"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "All categories"
+msgstr ""
+
+msgid "All types"
+msgstr ""
+
+msgid "Always capture stack for hooks"
+msgstr ""
+
+msgid "Archive: %s"
+msgstr ""
+
+msgid "Attributed request time: SQL + HTTP by caller, hooks filling leftover PHP. Click a row to filter the URL table."
+msgstr ""
+
+msgid "Audience"
+msgstr ""
+
+msgid "Author"
+msgstr ""
+
+msgid "Auto-refresh every 45s"
+msgstr ""
+
+msgid "Average"
+msgstr ""
+
+msgid "Average time"
+msgstr ""
+
+msgid "Average: %sms"
+msgstr ""
+
+msgid "Avg DB queries"
+msgstr ""
+
+msgid "Avg DB time"
+msgstr ""
+
+msgid "Bots"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Collection enabled"
+msgstr ""
+
+msgid "Collection settings"
+msgstr ""
+
+msgid "Compare by"
+msgstr ""
+
+msgid "Compare periods"
+msgstr ""
+
+msgid "Component filter: %s"
+msgstr ""
+
+msgid "Cooldown between identical alerts, minutes"
+msgstr ""
+
+msgid "Core"
+msgstr ""
+
+msgid "Could not create directory %s. Copy the loader manually."
+msgstr ""
+
+msgid "Could not delete %s. Delete the file manually."
+msgstr ""
+
+msgid "Could not write %s. Copy mu-plugin/pagequal-perf-loader.php there manually."
+msgstr ""
+
+msgid "Cron"
+msgstr ""
+
+msgid "Culprits summary"
+msgstr ""
+
+msgid "Current avg"
+msgstr ""
+
+msgid "Current p95"
+msgstr ""
+
+msgid "Current worst"
+msgstr ""
+
+msgid "Current: %1$s → %2$s · Previous: %3$s → %4$s"
+msgstr ""
+
+msgid "DB"
+msgstr ""
+
+msgid "DB %1$s / %2$s queries"
+msgstr ""
+
+msgid "Deep profile disabled."
+msgstr ""
+
+msgid "Deep profile enabled for one hour in this browser (cookie). Open the slow URL yourself in a new tab on the same site — older records and bot hits will not get a stack. Then refresh the table and look for a record tagged “deep”."
+msgstr ""
+
+msgid "Deep profile is active in this browser. Open the problem URL yourself (cookie does not go to bots), then look in the table for a record tagged “deep” — older rows will not get a stack."
+msgstr ""
+
+msgid "Delete all collected records?"
+msgstr ""
+
+msgid "Delete all records"
+msgstr ""
+
+msgid "Delete old records"
+msgstr ""
+
+msgid "Delete records older than the retention period?"
+msgstr ""
+
+msgid "Deleted records: %d"
+msgstr ""
+
+msgid "Disable deep profile"
+msgstr ""
+
+msgid "Each call runs synchronously and fully counts toward TTFB. Top candidates to move to AJAX or a background job."
+msgstr ""
+
+msgid "Enable deep profile"
+msgstr ""
+
+msgid "Environment"
+msgstr ""
+
+msgid "Excluded paths (one per line)"
+msgstr ""
+
+msgid "Exclusive hook time: how long its callbacks took, excluding nested hooks. The “plugins” column shows who is subscribed to this hook."
+msgstr ""
+
+msgid "Export CSV"
+msgstr ""
+
+msgid "Export HTML"
+msgstr ""
+
+msgid "Export JSON"
+msgstr ""
+
+msgid "External HTTP"
+msgstr ""
+
+msgid "External HTTP requests"
+msgstr ""
+
+msgid "Fires"
+msgstr ""
+
+msgid "Frontend"
+msgstr ""
+
+msgid "Generation until shutdown"
+msgstr ""
+
+msgid "Grouping"
+msgstr ""
+
+msgid "HTTP"
+msgstr ""
+
+msgid "Heavy hooks"
+msgstr ""
+
+msgid "Hide compare"
+msgstr ""
+
+msgid "Hide settings"
+msgstr ""
+
+msgid "Hits"
+msgstr ""
+
+msgid "Hits: %d · avg %sms · hint: %s"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Hook"
+msgstr ""
+
+msgid "Hooks"
+msgstr ""
+
+msgid "Hooks profile:"
+msgstr ""
+
+msgid "Hooks profiling"
+msgstr ""
+
+msgid "Hooks were not measured. Enable deep profile, open the URL yourself in this browser, and inspect the new record tagged “deep”."
+msgstr ""
+
+msgid "Hourly check of the last window. Sends email, Slack and/or Telegram when p95 or the worst URL exceeds the thresholds."
+msgstr ""
+
+msgid "How many hooks to store"
+msgstr ""
+
+msgid "How many queries to store"
+msgstr ""
+
+msgid "Humans"
+msgstr ""
+
+msgid "If the site is still slow: lower the record threshold, enable sampling, or enable deep profile and open the problem page."
+msgstr ""
+
+msgid "Incoming Webhook https://hooks.slack.com/…"
+msgstr ""
+
+msgid "Individual queries above the threshold. Stack reads bottom-up: the first line is the code that issued the query."
+msgstr ""
+
+msgid "Install loader"
+msgstr ""
+
+msgid "Insufficient permissions."
+msgstr ""
+
+msgid "KB"
+msgstr ""
+
+msgid "Keep for, days"
+msgstr ""
+
+msgid "Known"
+msgstr ""
+
+msgid "Known %1$s · unexplained %2$s"
+msgstr ""
+
+msgid "Last seen"
+msgstr ""
+
+msgid "Likely cause"
+msgstr ""
+
+msgid "Load phases"
+msgstr ""
+
+msgid "Loader file not found in the plugin."
+msgstr ""
+
+msgid "Loader installed."
+msgstr ""
+
+msgid "Loader outdated"
+msgstr ""
+
+msgid "Loader removed."
+msgstr ""
+
+msgid "Loading details…"
+msgstr ""
+
+msgid "Loading requests…"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "MB"
+msgstr ""
+
+msgid "MU-plugin"
+msgstr ""
+
+msgid "Main"
+msgstr ""
+
+msgid "Memory"
+msgstr ""
+
+msgid "Min hook ms for stack"
+msgstr ""
+
+msgid "Mixed"
+msgstr ""
+
+msgid "No attribution for this record (collected before this feature)."
+msgstr ""
+
+msgid "No culprits in this window yet."
+msgstr ""
+
+msgid "No data points in this window yet."
+msgstr ""
+
+msgid "No individual records for this window."
+msgstr ""
+
+msgid "No overlapping groups to compare in these windows."
+msgstr ""
+
+msgid "No slow requests recorded for the selected window."
+msgstr ""
+
+msgid "Non-overlapping split: HTTP and SQL by call stack, hooks only within leftover PHP."
+msgstr ""
+
+msgid "Object"
+msgstr ""
+
+msgid "Object type"
+msgstr ""
+
+msgid "Older records use a single likely-cause label until new traffic arrives."
+msgstr ""
+
+msgid "Open monitor: %s"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "PHP"
+msgstr ""
+
+msgid "PHP start"
+msgstr ""
+
+msgid "PHP without SQL and HTTP"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "PageQual Perf"
+msgstr ""
+
+msgid "PageQual Performance"
+msgstr ""
+
+msgid "PageQual Performance Monitor"
+msgstr ""
+
+msgid "Period comparison"
+msgstr ""
+
+msgid "Period length"
+msgstr ""
+
+msgid "Phases not recorded."
+msgstr ""
+
+msgid "Plugin"
+msgstr ""
+
+msgid "Plugin / theme"
+msgstr ""
+
+msgid "Plugins"
+msgstr ""
+
+msgid "Post: %s"
+msgstr ""
+
+msgid "Previous avg"
+msgstr ""
+
+msgid "Previous p95"
+msgstr ""
+
+msgid "Previous worst"
+msgstr ""
+
+msgid "Profile external HTTP requests"
+msgstr ""
+
+msgid "Queries"
+msgstr ""
+
+msgid "REST"
+msgstr ""
+
+msgid "Record not found."
+msgstr ""
+
+msgid "Record threshold, ms"
+msgstr ""
+
+msgid "Record threshold:"
+msgstr ""
+
+msgid "Records in window"
+msgstr ""
+
+msgid "Records per minute limit"
+msgstr ""
+
+msgid "Records: %d"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing…"
+msgstr ""
+
+msgid "Remove loader"
+msgstr ""
+
+msgid "Repeated queries"
+msgstr ""
+
+msgid "Report downloaded."
+msgstr ""
+
+msgid "Request error"
+msgstr ""
+
+msgid "Request type"
+msgstr ""
+
+msgid "Response time trend"
+msgstr ""
+
+msgid "Retention is %1$d days; need at least %2$d days of data for a full previous window."
+msgstr ""
+
+msgid "Retention:"
+msgstr ""
+
+msgid "SQL"
+msgstr ""
+
+msgid "SQL profile:"
+msgstr ""
+
+msgid "SQL profiling"
+msgstr ""
+
+msgid "Sampling, %"
+msgstr ""
+
+msgid "Sampling:"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Select a request to see the breakdown by phases, SQL, hooks, and external calls."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Slack webhook URL"
+msgstr ""
+
+msgid "Slow SQL queries"
+msgstr ""
+
+msgid "Slow query from, ms"
+msgstr ""
+
+msgid "Slowest URL: %s"
+msgstr ""
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Stack depth"
+msgstr ""
+
+msgid "Stack empty: the request was in deep mode, but no frame was saved for this SQL."
+msgstr ""
+
+msgid "Stack signatures per hook"
+msgstr ""
+
+msgid "Stack was not captured for this record. Deep profile is a cookie of the current browser: open the URL yourself (not a bot), wait for a new record tagged “deep”, and inspect that one. Older records do not get a stack retroactively."
+msgstr ""
+
+msgid "Stacks for top-N hooks"
+msgstr ""
+
+msgid "Structurally identical queries that cost the most in total. A high count suggests N+1 and a candidate for caching or one shared query."
+msgstr ""
+
+msgid "Telegram bot token"
+msgstr ""
+
+msgid "Telegram chat id"
+msgstr ""
+
+msgid "Template"
+msgstr ""
+
+msgid "Term: %s"
+msgstr ""
+
+msgid "Test alert now"
+msgstr ""
+
+msgid "The bar shows when the phase ran and how long it took."
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Time by component"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total time"
+msgstr ""
+
+msgid "Track AJAX"
+msgstr ""
+
+msgid "Track REST"
+msgstr ""
+
+msgid "Track admin"
+msgstr ""
+
+msgid "Track cron"
+msgstr ""
+
+msgid "Track frontend"
+msgstr ""
+
+msgid "Unexplained"
+msgstr ""
+
+msgid "Unique URLs"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Update loader"
+msgstr ""
+
+msgid "Window"
+msgstr ""
+
+msgid "Worst"
+msgstr ""
+
+msgid "Worst time"
+msgstr ""
+
+msgid "Worst: %sms"
+msgstr ""
+
+msgid "[%1$s] Performance alert (last %2$d h)"
+msgstr ""
+
+msgid "active plugins"
+msgstr ""
+
+msgid "always (noticeable overhead)"
+msgstr ""
+
+msgid "approximate SQL timings"
+msgstr ""
+
+msgid "bot"
+msgstr ""
+
+msgid "by URL with parameters"
+msgstr ""
+
+msgid "by average time"
+msgstr ""
+
+msgid "by hit count"
+msgstr ""
+
+msgid "by path without parameters"
+msgstr ""
+
+msgid "by recency"
+msgstr ""
+
+msgid "code"
+msgstr ""
+
+msgid "comma-separated; empty = WordPress admin email"
+msgstr ""
+
+msgid "deep profile"
+msgstr ""
+
+msgid "deep profile only"
+msgstr ""
+
+msgid "do not sample until the hook has accumulated this many exclusive ms"
+msgstr ""
+
+msgid "end"
+msgstr ""
+
+msgid "end of request"
+msgstr ""
+
+msgid "exact SQL timings"
+msgstr ""
+
+msgid "external object cache"
+msgstr ""
+
+msgid "has bots"
+msgstr ""
+
+msgid "hits"
+msgstr ""
+
+msgid "hook fires"
+msgstr ""
+
+msgid "hooks measured, time inflated"
+msgstr ""
+
+msgid "how many different caller paths to store (×N)"
+msgstr ""
+
+msgid "human"
+msgstr ""
+
+msgid "in timing mode, stack is captured for repeats of already noticed slow queries"
+msgstr ""
+
+msgid "logged in"
+msgstr ""
+
+msgid "max"
+msgstr ""
+
+msgid "memory limit"
+msgstr ""
+
+msgid "ms"
+msgstr ""
+
+msgid "mu-plugin loader active"
+msgstr ""
+
+msgid "mu-plugin loader not installed"
+msgstr ""
+
+msgid "new"
+msgstr ""
+
+msgid "no object cache"
+msgstr ""
+
+msgid "normal mode"
+msgstr ""
+
+msgid "off"
+msgstr ""
+
+msgid "open"
+msgstr ""
+
+msgid "optional, comma-separated; usually empty — top-N is chosen automatically"
+msgstr ""
+
+msgid "p95"
+msgstr ""
+
+msgid "p95 %1$sms ≥ threshold %2$sms"
+msgstr ""
+
+msgid "p95: %sms"
+msgstr ""
+
+msgid "record reason:"
+msgstr ""
+
+msgid "regression"
+msgstr ""
+
+msgid "requests slower than this are always saved"
+msgstr ""
+
+msgid "s"
+msgstr ""
+
+msgid "share of fast requests for baseline"
+msgstr ""
+
+msgid "slowest first"
+msgstr ""
+
+msgid "stack:"
+msgstr ""
+
+msgid "start"
+msgstr ""
+
+msgid "timings (cheap)"
+msgstr ""
+
+msgid "timings + stack always (expensive)"
+msgstr ""
+
+msgid "unfinished"
+msgstr ""
+
+msgid "use 14+ days for week-over-week compare"
+msgstr ""
+
+msgid "worst URL %1$s — %2$sms ≥ threshold %3$sms"
+msgstr ""
+
+msgid "Δ avg"
+msgstr ""
+
+msgid "—"
+msgstr ""
