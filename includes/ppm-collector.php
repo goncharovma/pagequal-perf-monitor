@@ -8,6 +8,73 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Sanitized HTTP request method.
+ *
+ * @return string
+ */
+function ppm_request_method() {
+	$raw = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( (string) $_SERVER['REQUEST_METHOD'] ) ) : 'get';
+	$raw = strtoupper( $raw );
+	$allowed = array( 'GET', 'POST', 'HEAD', 'PUT', 'PATCH', 'DELETE', 'OPTIONS' );
+
+	return in_array( $raw, $allowed, true ) ? $raw : 'GET';
+}
+
+/**
+ * Sanitized User-Agent header.
+ *
+ * @return string
+ */
+function ppm_user_agent() {
+	if ( ! isset( $_SERVER['HTTP_USER_AGENT'] ) ) {
+		return '';
+	}
+
+	return sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_USER_AGENT'] ) );
+}
+
+/**
+ * Sanitized Referer header.
+ *
+ * @return string
+ */
+function ppm_http_referer() {
+	if ( empty( $_SERVER['HTTP_REFERER'] ) ) {
+		return '';
+	}
+
+	return esc_url_raw( wp_unslash( (string) $_SERVER['HTTP_REFERER'] ) );
+}
+
+/**
+ * Request start timestamp from the server, when available.
+ *
+ * @return float|null
+ */
+function ppm_server_request_time_float() {
+	if ( ! isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ) {
+		return null;
+	}
+
+	$raw = sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_TIME_FLOAT'] ) );
+
+	return is_numeric( $raw ) ? (float) $raw : null;
+}
+
+/**
+ * Signed deep-profile cookie value, or empty string.
+ *
+ * @return string
+ */
+function ppm_deep_cookie_value() {
+	if ( empty( $_COOKIE[ PPM_DEEP_COOKIE ] ) ) {
+		return '';
+	}
+
+	return sanitize_text_field( wp_unslash( (string) $_COOKIE[ PPM_DEEP_COOKIE ] ) );
+}
+
+/**
  * Shared mutable state for the current request.
  *
  * Callers must bind by reference: `$state = &ppm_state();`
@@ -62,12 +129,15 @@ function ppm_request_start() {
 
 	if ( defined( 'PPM_REQUEST_START' ) ) {
 		$start = (float) PPM_REQUEST_START;
-	} elseif ( isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ) {
-		$start = (float) $_SERVER['REQUEST_TIME_FLOAT'];
-	} elseif ( isset( $GLOBALS['timestart'] ) ) {
-		$start = (float) $GLOBALS['timestart'];
 	} else {
-		$start = microtime( true );
+		$from_server = ppm_server_request_time_float();
+		if ( null !== $from_server ) {
+			$start = $from_server;
+		} elseif ( isset( $GLOBALS['timestart'] ) ) {
+			$start = (float) $GLOBALS['timestart'];
+		} else {
+			$start = microtime( true );
+		}
 	}
 
 	return $start;
@@ -97,7 +167,7 @@ function ppm_request_path() {
 		return $path;
 	}
 
-	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$uri  = ppm_request_uri();
 	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
 
 	return $path;
@@ -109,9 +179,11 @@ function ppm_request_path() {
  * @return string
  */
 function ppm_request_uri() {
-	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( ! isset( $_SERVER['REQUEST_URI'] ) ) {
+		return '';
+	}
 
-	return $uri;
+	return sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) );
 }
 
 /**
@@ -229,11 +301,10 @@ function ppm_is_deep_request() {
 	if ( defined( 'PPM_DEEP' ) && PPM_DEEP ) {
 		return true;
 	}
-	if ( empty( $_COOKIE[ PPM_DEEP_COOKIE ] ) ) {
+	$given = ppm_deep_cookie_value();
+	if ( '' === $given ) {
 		return false;
 	}
-
-	$given = (string) $_COOKIE[ PPM_DEEP_COOKIE ]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 
 	return hash_equals( ppm_deep_token( 0 ), $given ) || hash_equals( ppm_deep_token( -1 ), $given );
 }
@@ -417,6 +488,10 @@ function ppm_collector_boot() {
 
 	$state['active'] = true;
 	$state['deep']   = ppm_is_deep_request();
+
+	if ( $state['deep'] && ! defined( 'SAVEQUERIES' ) ) {
+		define( 'SAVEQUERIES', true );
+	}
 
 	ppm_mark( 'boot', 'start' );
 	// Warm the path map now: resolving it later would run inside the query filter,

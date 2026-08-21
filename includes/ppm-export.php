@@ -97,7 +97,7 @@ function ppm_export_csv( array $payload ) {
 function ppm_export_html( array $payload ) {
 	$summary = $payload['summary'];
 	$filters = $payload['filters'];
-	$title   = sprintf( '%s — performance report', (string) $payload['site_name'] );
+	$title = sprintf( '%s — performance report', (string) $payload['site_name'] );
 
 	ob_start();
 	?>
@@ -107,19 +107,7 @@ function ppm_export_html( array $payload ) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?php echo esc_html( $title ); ?></title>
-<style>
-body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:24px;color:#1d2327;background:#f6f7f7}
-h1{font-size:22px;margin:0 0 8px}
-.meta,.cards{color:#50575e;margin-bottom:16px}
-.cards{display:flex;flex-wrap:wrap;gap:10px}
-.card{background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:10px 12px;min-width:120px}
-.card strong{display:block;font-size:18px;color:#1d2327}
-table{width:100%;border-collapse:collapse;background:#fff}
-th,td{border:1px solid #dcdcde;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#f0f0f1;font-size:12px}
-.hint{color:#646970;font-size:12px;word-break:break-word}
-.bad{color:#b32d2e;font-weight:600}
-</style>
+<link rel="stylesheet" href="<?php echo esc_url( plugins_url( 'assets/css/export-report.css', PPM_PLUGIN_FILE ) ); ?>">
 </head>
 <body>
 <h1><?php echo esc_html( $title ); ?></h1>

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: PageQual Perf Monitor Loader
- * Description: Early loader for PageQual Performance Monitor. Marks request start and enables SAVEQUERIES only for requests with a valid deep-profile cookie. Managed from the plugin page; no manual edits needed.
+ * Description: Optional extra file that marks request start before regular plugins load and enables SAVEQUERIES for a valid deep-profile cookie. This plugin does not install it.
  * Version: 1.0.0
  * Author: PageQual
  * License: GPL-2.0-or-later
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! defined( 'PPM_REQUEST_START' ) ) {
 	define(
 		'PPM_REQUEST_START',
-		isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ? (float) $_SERVER['REQUEST_TIME_FLOAT'] : microtime( true )
+		isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ? (float) sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_TIME_FLOAT'] ) ) : microtime( true )
 	);
 }
 

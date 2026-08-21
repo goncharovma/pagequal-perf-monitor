@@ -4,7 +4,7 @@ Tags: performance, profiling, ttfb, slow queries, debugging
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.3.4
+Stable tag: 1.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,14 +28,9 @@ It measures **server-side page generation time** (PHP / WordPress TTFB on a cach
 * Optional email / Slack / Telegram alerts
 * CSV / JSON / HTML export
 
-= Optional early loader (mu-plugin) =
+= Optional alerts =
 
-From the plugin screen you can install a small file into `wp-content/mu-plugins/`. That loader:
-
-* marks request start before regular plugins load;
-* enables `SAVEQUERIES` only when a valid deep-profile cookie is present.
-
-**Important:** installing the loader writes into `mu-plugins`. If that directory is not writable, copy the file manually from the plugin’s `mu-plugin/` folder. Uninstall removes the loader when possible.
+Email uses WordPress `wp_mail()`. Slack and Telegram are optional and are documented under **External services**.
 
 = Overhead =
 
@@ -55,8 +50,7 @@ Deep profile and “hooks always” modes are intentionally heavier — use them
 1. Upload the plugin to `/wp-content/plugins/pagequal-perf-monitor` or install via the Plugins screen.
 2. Activate the plugin through the **Plugins** menu.
 3. Open **PageQual Perf** in the admin menu.
-4. (Recommended) Click **Install loader** so early timing and deep SQL work correctly.
-5. Browse slow uncached pages, then refresh the admin table.
+4. Browse slow uncached pages, then refresh the admin table.
 
 == Frequently Asked Questions ==
 
@@ -72,9 +66,29 @@ By default only requests slower than the threshold (3000 ms) are stored. Raise s
 
 Hook profiling uses the `all` hook and inflates wall time. Those rows are flagged — compare hook shares, not absolute totals, against normal records.
 
-= Is writing to mu-plugins safe? =
+= How do optional Slack and Telegram alerts work? =
 
-The plugin only installs its own named loader file and removes it on uninstall. Review the file under `mu-plugin/pagequal-perf-loader.php` before installing on locked-down hosts.
+They are off until you add credentials in Settings. Then the plugin sends only the alert text when thresholds fire. See **External services** below.
+
+== External services ==
+
+This plugin does not contact third-party services unless you enable optional performance alerts.
+
+= Telegram =
+
+If you save a Telegram bot token and chat id, the plugin posts alert messages to `https://api.telegram.org/` so you can receive notifications outside WordPress.
+
+Data sent: the alert text (site name and measured timings). Sent only when an hourly check or a manual test exceeds your thresholds.
+
+Service provided by Telegram. [Terms of Service](https://telegram.org/tos/) and [Privacy Policy](https://telegram.org/privacy).
+
+= Slack =
+
+If you save a Slack Incoming Webhook URL, the plugin posts the same alert text to that webhook (`hooks.slack.com`).
+
+Data sent: JSON field `text` with the alert body. Sent only when an alert fires or you run “Test alert now”.
+
+Service provided by Slack. [Terms of Service](https://slack.com/terms-of-service) and [Privacy Policy](https://slack.com/privacy-policy).
 
 == Screenshots ==
 
@@ -85,6 +99,9 @@ The plugin only installs its own named loader file and removes it on uninstall. 
 5. Settings: collection threshold, SQL/hooks profiling, request scope, and alerts.
 
 == Changelog ==
+
+= 1.3.5 =
+* Directory review: sanitized request/cookie input, no writes to mu-plugins, Slack/Telegram documented, export CSS file, gettext-safe PHP wrapper.
 
 = 1.3.4 =
 * Keep wordpress.org slug as `pagequal-perf-monitor` (Plugin Name: PageQual Perf Monitor). UTF-8 BOM already removed.
@@ -111,6 +128,9 @@ The plugin only installs its own named loader file and removes it on uninstall. 
 * Initial release: collectors, deep profile, admin UI.
 
 == Upgrade Notice ==
+
+= 1.3.5 =
+WordPress.org directory compliance. Metrics collection is unchanged.
 
 = 1.3.4 =
 Directory slug is pagequal-perf-monitor.

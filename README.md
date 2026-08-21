@@ -9,9 +9,9 @@ The plugin does not measure the frontend (LCP, images, JS) — only the time PHP
 ## Installation
 
 1. Activate the plugin in wp-admin. Activation creates the `wp_ppm_requests` and `wp_ppm_request_details` tables and a daily cleanup cron job.
-2. Open **PageQual Perf** in the admin menu and click **Install loader**. This copies `mu-plugin/pagequal-perf-loader.php` into `wp-content/mu-plugins/`.
+2. Open **PageQual Perf** in the admin menu.
 
-The loader is optional, but without it two things are unavailable: a timing start before plugins load, and exact SQL timings in deep profile. If `mu-plugins` is not writable, copy the file there manually.
+By default the plugin measures from PHP request start (`REQUEST_TIME_FLOAT`). Deep profile enables `SAVEQUERIES` for the signed browser cookie.
 
 ## How to use it
 
@@ -76,7 +76,7 @@ The Overview tab shows a live SVG chart of **worst / p95 / average** response ti
 
 Toolbar buttons download a report for the current filters:
 
-- **HTML** — single self-contained page for a developer without admin access;
+- **HTML** — printable report that loads `assets/css/export-report.css` from this plugin;
 - **CSV** — spreadsheet of aggregated rows;
 - **JSON** — full payload (summary + rows + filters).
 

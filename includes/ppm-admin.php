@@ -54,13 +54,13 @@ function ppm_admin_enqueue( $hook_suffix ) {
 
 	$css = PPM_DIR . 'assets/css/admin.css';
 	if ( file_exists( $css ) ) {
-		wp_enqueue_style( 'ppm-admin', PPM_URL . 'assets/css/admin.css', array(), (string) filemtime( $css ) );
+		wp_enqueue_style( 'pagequal-perf-monitor-admin', PPM_URL . 'assets/css/admin.css', array(), (string) filemtime( $css ) );
 	}
 
 	$js = PPM_DIR . 'assets/js/admin.js';
 	if ( file_exists( $js ) ) {
-		wp_enqueue_script( 'ppm-admin', PPM_URL . 'assets/js/admin.js', array(), (string) filemtime( $js ), true );
-		wp_add_inline_script( 'ppm-admin', 'window.PPM_CONFIG = ' . wp_json_encode( ppm_admin_config() ) . ';', 'before' );
+		wp_enqueue_script( 'pagequal-perf-monitor-admin', PPM_URL . 'assets/js/admin.js', array(), (string) filemtime( $js ), true );
+		wp_add_inline_script( 'pagequal-perf-monitor-admin', 'window.PPM_CONFIG = ' . wp_json_encode( ppm_admin_config() ) . ';', 'before' );
 	}
 }
 add_action( 'admin_enqueue_scripts', 'ppm_admin_enqueue' );

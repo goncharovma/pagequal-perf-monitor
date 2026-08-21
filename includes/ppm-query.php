@@ -811,11 +811,6 @@ function ppm_query_request_detail( $request_id ) {
 	};
 
 	$http = $decode( isset( $detail['http_json'] ) ? $detail['http_json'] : '' );
-	foreach ( $http as $i => $call ) {
-		if ( ! empty( $call['error'] ) && is_string( $call['error'] ) ) {
-			$http[ $i ]['error'] = ppm__( $call['error'] );
-		}
-	}
 
 	return array(
 		'request'      => ppm_cast_request_row( $row ),

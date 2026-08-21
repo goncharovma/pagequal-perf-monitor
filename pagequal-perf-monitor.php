@@ -3,7 +3,7 @@
  * Plugin Name:       PageQual Perf Monitor
  * Plugin URI:        https://wordpress.org/plugins/pagequal-perf-monitor/
  * Description:       Backend page-generation timing: WP load phases, slow SQL with file/line, external HTTP calls, heavy hooks. Admin table of slow pages over the last 24 hours.
- * Version:           1.3.4
+ * Version:           1.3.5
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Goncharov Mikhail
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PPM_VERSION', '1.3.4' );
+define( 'PPM_VERSION', '1.3.5' );
 define( 'PPM_DB_VERSION', '1.3.0' );
 define( 'PPM_PLUGIN_FILE', __FILE__ );
 define( 'PPM_DIR', plugin_dir_path( __FILE__ ) );

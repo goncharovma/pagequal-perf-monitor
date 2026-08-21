@@ -123,7 +123,7 @@ function ppm_marks_payload( array $state ) {
  * @return array<string, mixed>
  */
 function ppm_meta_payload( array $state ) {
-	$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$ua = ppm_user_agent();
 
 	return array(
 		'php'          => PHP_VERSION,
@@ -135,7 +135,7 @@ function ppm_meta_payload( array $state ) {
 		'hook_fires'   => (int) $state['hook_fires'],
 		'early_start'  => defined( 'PPM_REQUEST_START' ),
 		'ua'           => ppm_truncate( $ua, 300 ),
-		'referer'      => isset( $_SERVER['HTTP_REFERER'] ) ? ppm_truncate( (string) $_SERVER['HTTP_REFERER'], 300 ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		'referer'      => ppm_truncate( ppm_http_referer(), 300 ),
 		'is_bot'       => ppm_is_bot_ua( $ua ),
 		'plugins'      => count( (array) get_option( 'active_plugins', array() ) ),
 	);
@@ -177,13 +177,13 @@ function ppm_store_request( $total_ms, $reason, array $state ) {
 	$marks    = ppm_marks_payload( $state );
 	$culprit  = ppm_compute_culprit( $state, $total_ms );
 	$shutdown = isset( $state['marks']['shutdown']['s'] ) ? (float) $state['marks']['shutdown']['s'] : null;
-	$ua       = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$ua       = ppm_user_agent();
 
 	// Column => [value, format], so the format list can never drift from the data.
 	$columns = array(
 		'created_at'     => array( current_time( 'mysql', true ), '%s' ),
 		'context'        => array( ppm_truncate( $state['context'], 16 ), '%s' ),
-		'method'         => array( ppm_truncate( isset( $_SERVER['REQUEST_METHOD'] ) ? (string) $_SERVER['REQUEST_METHOD'] : 'GET', 10 ), '%s' ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		'method'         => array( ppm_truncate( ppm_request_method(), 10 ), '%s' ),
 		'status_code'    => array( function_exists( 'http_response_code' ) ? (int) http_response_code() : 0, '%d' ),
 		'url'            => array( ppm_truncate( $uri, 500 ), '%s' ),
 		'path'           => array( ppm_truncate( $path, 255 ), '%s' ),

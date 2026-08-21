@@ -140,22 +140,6 @@ function ppm_register_rest_routes() {
 
 	register_rest_route(
 		PPM_REST_NAMESPACE,
-		'/loader',
-		array(
-			'methods'             => WP_REST_Server::CREATABLE,
-			'permission_callback' => 'ppm_rest_permission',
-			'callback'            => 'ppm_rest_toggle_loader',
-			'args'                => array(
-				'install' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-			),
-		)
-	);
-
-	register_rest_route(
-		PPM_REST_NAMESPACE,
 		'/purge',
 		array(
 			'methods'             => WP_REST_Server::CREATABLE,
@@ -345,24 +329,6 @@ function ppm_rest_toggle_deep( WP_REST_Request $request ) {
 			'loader'     => ppm_loader_status(),
 		)
 	);
-}
-
-/**
- * Install or remove the mu-plugin loader.
- *
- * @param WP_REST_Request $request Request.
- * @return WP_REST_Response|WP_Error
- */
-function ppm_rest_toggle_loader( WP_REST_Request $request ) {
-	$install = (bool) $request->get_param( 'install' );
-	$result  = $install ? ppm_loader_install() : ppm_loader_uninstall();
-
-	if ( is_wp_error( $result ) ) {
-		$result->add_data( array( 'status' => 500 ) );
-		return $result;
-	}
-
-	return rest_ensure_response( array( 'loader' => ppm_loader_status() ) );
 }
 
 /**

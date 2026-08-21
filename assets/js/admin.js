@@ -297,19 +297,6 @@
 			} );
 	}
 
-	function toggleLoader( install ) {
-		api( 'loader', { method: 'POST', body: { install: install } } )
-			.then( function ( payload ) {
-				state.loader = payload.loader || state.loader;
-				state.notice = install ? __( 'loaderInstalled' ) : __( 'loaderRemoved' );
-				render();
-			} )
-			.catch( function ( error ) {
-				state.error = error.message;
-				render();
-			} );
-	}
-
 	function purge( scope ) {
 		var question = 'all' === scope
 			? __( 'purgeAllConfirm' )
@@ -1051,36 +1038,10 @@
 
 		var children = [ el( 'span', { text: parts.join( ' · ' ) } ) ];
 
-		if ( ! loader.installed ) {
-			children.push( el( 'span', { class: 'ppm-pill ppm-warn', text: __( 'loaderMissing' ) } ) );
-			children.push( el( 'button', {
-				class: 'button button-small',
-				text: __( 'installLoader' ),
-				onclick: function () {
-					toggleLoader( true );
-				}
-			} ) );
+		if ( loader.early_start ) {
+			children.push( el( 'span', { class: 'ppm-pill ppm-ok', text: __( 'loaderEarly' ) } ) );
 		} else {
-			children.push( el( 'span', {
-				class: 'ppm-pill ppm-ok',
-				text: loader.up_to_date ? __( 'loaderActive' ) : __( 'loaderStale' )
-			} ) );
-			if ( ! loader.up_to_date ) {
-				children.push( el( 'button', {
-					class: 'button button-small',
-					text: __( 'updateLoader' ),
-					onclick: function () {
-						toggleLoader( true );
-					}
-				} ) );
-			}
-			children.push( el( 'button', {
-				class: 'button button-small',
-				text: __( 'removeLoader' ),
-				onclick: function () {
-					toggleLoader( false );
-				}
-			} ) );
+			children.push( el( 'span', { class: 'ppm-pill', text: __( 'loaderPluginStart' ) } ) );
 		}
 
 		return el( 'div', { class: 'ppm-status' }, children );

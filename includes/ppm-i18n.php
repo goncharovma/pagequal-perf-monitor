@@ -215,8 +215,10 @@ function ppm_php_translations_map() {
  * @return string
  */
 function ppm__( $text ) {
-	// Msgids are English literals at call sites (and in languages/*.pot). This wrapper exists so admin.js and PHP share one lookup.
-	return __( $text, 'pagequal-perf-monitor' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
+	$text  = (string) $text;
+	$found = ppm_lookup_translation( $text );
+
+	return null !== $found ? $found : $text;
 }
 
 /**
@@ -235,8 +237,6 @@ function ppm_js_i18n() {
 		'requestError'       => ppm__( 'Request error' ),
 		'deepEnabled'        => ppm__( 'Deep profile enabled for one hour in this browser (cookie). Open the slow URL yourself in a new tab on the same site — older records and bot hits will not get a stack. Then refresh the table and look for a record tagged “deep”.' ),
 		'deepDisabled'       => ppm__( 'Deep profile disabled.' ),
-		'loaderInstalled'    => ppm__( 'Loader installed.' ),
-		'loaderRemoved'      => ppm__( 'Loader removed.' ),
 		'purgeAllConfirm'    => ppm__( 'Delete all collected records?' ),
 		'purgeOldConfirm'    => ppm__( 'Delete records older than the retention period?' ),
 		'purgedRecords'      => ppm__( 'Deleted records: %d' ),
@@ -302,12 +302,8 @@ function ppm_js_i18n() {
 		'hooksProfile'       => ppm__( 'Hooks profile:' ),
 		'sampling'           => ppm__( 'Sampling:' ),
 
-		'loaderMissing'      => ppm__( 'mu-plugin loader not installed' ),
-		'installLoader'      => ppm__( 'Install loader' ),
-		'loaderActive'       => ppm__( 'mu-plugin loader active' ),
-		'loaderStale'        => ppm__( 'Loader outdated' ),
-		'updateLoader'       => ppm__( 'Update loader' ),
-		'removeLoader'       => ppm__( 'Remove loader' ),
+		'loaderEarly'        => ppm__( 'Early request start is active.' ),
+		'loaderPluginStart'  => ppm__( 'Timing starts when this plugin loads.' ),
 
 		'settingsTitle'      => ppm__( 'Collection settings' ),
 		'collectEnabled'     => ppm__( 'Collection enabled' ),
